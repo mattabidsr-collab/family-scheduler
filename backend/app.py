@@ -30,3 +30,9 @@ def list_members():
     conn.close()
     return members
 
+from backend.google_cal import list_upcoming_events
+
+@app.get("/calendar/upcoming")
+def upcoming_calendar_events(limit: int = 5):
+    return list_upcoming_events(max_results=limit)
+
